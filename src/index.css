@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-forest: #164A35;
+  --color-emerald-deep: #0D3529;
+  --color-gold-heritage: #D6A84B;
+  --color-gold-dark: #B6882E;
+  --color-sand-warm: #E8D9B9;
+  --color-cream-natural: #F8F6EF;
+  --color-earth-brown: #76543A;
+  --font-display: "Cormorant Garamond", "Noto Serif Sinhala", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, -apple-system, sans-serif;
+  --font-sinhala-display: "Noto Serif Sinhala", "Cormorant Garamond", serif;
+  --font-sinhala-body: "Noto Sans Sinhala", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: #F8F6EF;
+    color: #0D3529;
+  }
+
+  html[lang="si"] {
+    font-family: var(--font-sinhala-body);
+  }
+
+  html[lang="si"] .font-display {
+    font-family: var(--font-sinhala-display);
+    line-height: 1.35;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #D6A84B;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D6A84B;
+    outline-offset: 2px;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Leaflet polish matching Forest Green & Heritage Gold palette */
+.leaflet-container {
+  font-family: var(--font-body);
+  background-color: #EAE5D6;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(13, 53, 41, 0.16);
+  border: 1px solid rgba(22, 74, 53, 0.12);
+  background: #FFFFFF;
+  color: #0D3529;
+}
+
+.leaflet-popup-tip {
+  background: #FFFFFF;
+}
+
+.dambulla-marker-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(13, 53, 41, 0.3);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dambulla-marker-pin:hover,
+.dambulla-marker-pin.active {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}

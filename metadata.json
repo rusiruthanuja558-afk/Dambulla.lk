@@ -1,0 +1,6 @@
+{
+  "name": "Dambulla – The Golden Heritage City",
+  "description": "An independent bilingual (Sinhala & English) digital city platform for Dambulla, Sri Lanka — exploring ancient Buddhist heritage, UNESCO cave temples, nature, wildlife, agriculture, travel planning, interactive city mapping, and local directories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
